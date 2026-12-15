@@ -1,23 +1,17 @@
 # LinuxOnTab — Real Linux in a browser tab
 
-> **A real x86 Linux kernel + Alpine userland, booted inside a browser tab via
-> WebAssembly. Zero install. Zero server. A local-first, lightweight Docker
-> alternative for instant, disposable Linux shells.**
->
-> Live at **[linuxontab.com](https://linuxontab.com/)** — boot the shell at
-> [linuxontab.com/shell/](https://linuxontab.com/shell/).
+> **A real x86 Linux kernel, booted inside a browser tab via
+> WebAssembly importing/exporting an all-in-one shareable file for boot/sys/home. Zero install. Zero server. A local-first, lightweight Docker
+> alternative for instant, shareable Linux shells.**
 
-**Keywords:** linux in browser · webassembly linux · v86 · x86 emulator ·
-alpine linux · docker alternative · local-first · in-browser terminal ·
+**Keywords:** linux in browser · webassembly linux · v86 · x86 emulator · docker alternative · local-first · in-browser terminal ·
 online linux shell · browser sandbox
 
 A standalone, browser-only Linux desktop with a file viewer, port tunnels, and
-a Nostr-backed public-folder social layer. Boots a real x86 kernel + Alpine
-Linux in a tab via the [v86](https://github.com/copy/v86) WebAssembly emulator
+a Nostr-backed public-folder social layer. Boots a real x86 kernel in a tab via the [v86](https://github.com/copy/v86) WebAssembly emulator
 — no server, no install, no Docker daemon.
 
-Originally extracted from the `#/shell` page of traits.build; now standalone
-under **linuxontab.com**.
+Originally extracted from the `#/shell` page of traits.build.
 
 ## Why?
 
@@ -130,4 +124,3 @@ After a regular clone, run `git lfs pull` to fetch them.
 Components carry their upstream licenses:
 - v86 (BSD 2-Clause) — copy.sh
 - xterm.js (MIT) — Microsoft / xterm contributors
-- Alpine Linux ISOs — Alpine Linux project
