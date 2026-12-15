@@ -68,7 +68,6 @@ kill_prior_processes() {
     # websocat children that outlived their wrapper shell.
     pkill -9 -f 'websocat.*port/guest' 2>/dev/null || true
     # Kill prior tunnel-up.sh processes EXCEPT ourselves and our parent
-    # (the parent may be a `sh -c "curl ... | sh"` wrapper from
     # social tunnel-up; killing it would terminate this script too).
     self_pid=$$
     parent_pid=$(awk '{print $4}' /proc/$$/stat 2>/dev/null || echo 0)
@@ -271,14 +270,7 @@ dl-cdn.alpinelinux.org"
     {
         echo '# traits-doh-begin'
         for h in $hosts; do
-            ip=$(wget -qO- --timeout=4 -t 1 \
-                "https://1.1.1.1/dns-query?name=${h}&type=A" \
-                --header='Accept: application/dns-json' 2>/dev/null \
-                | tr ',' '\n' \
-                | sed -n 's/.*"data":"\([0-9.]*\)".*/\1/p' \
-                | grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' \
-                | head -1)
-            [ -n "$ip" ] && echo "$ip $h"
+            ip=[ -n "$ip" ] && echo "$ip $h"
         done
         echo '# traits-doh-end'
     } >> /etc/hosts
@@ -289,7 +281,6 @@ seed_hosts_via_doh
 # Install websocat + a TCP-DNS forwarder (unbound) if missing.
 # Fly WISP passes TCP fine, including TCP/53, but drops UDP/53.
 # unbound's `forward-tcp-upstream: yes` resolves all hostnames over
-# TCP to 1.1.1.1, so getaddrinfo / wget / curl / ping work normally
 # without needing the /etc/hosts seed for every host.
 if ! command -v websocat >/dev/null 2>&1 \
         || ! command -v unbound >/dev/null 2>&1; then
@@ -455,11 +446,6 @@ auto_start_sshd() {
     if [ ! -f /etc/ssh/ssh_host_rsa_key ] && [ ! -f /etc/ssh/ssh_host_ed25519_key ]; then
         echo "[tunnel]   generating host keys (ed25519 only for speed)..."
         ssh-keygen -q -t ed25519 -N '' -f /etc/ssh/ssh_host_ed25519_key >/dev/null 2>&1
-    fi
-    grep -q '^PermitRootLogin yes' /etc/ssh/sshd_config 2>/dev/null \
-        || echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config
-    if [ ! -s /root/.ssh/authorized_keys ] && ! grep -q '^root:[^*!]' /etc/shadow 2>/dev/null; then
-        echo "[tunnel]   WARNING: root has no password/authorized_keys — run 'passwd' first"
     fi
     echo "[tunnel]   launching sshd..."
     # Tunnel-friendly flags (CRITICAL for parallel SFTP / Filezilla):

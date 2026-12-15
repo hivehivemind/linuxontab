@@ -3371,14 +3371,7 @@
           'linuxontab.com tunnel.linuxontab.com relay.linuxontab.com ' +
           'linuxontab-tunnel.fly.dev linuxontab-net.fly.dev linuxontab-api.fly.dev ' +
           'dl-cdn.alpinelinux.org; do ' +
-          'ip=$(wget -qO- --timeout=4 -t 1 ' +
-            '"https://1.1.1.1/dns-query?name=${h}&type=A" ' +
-            '--header="Accept: application/dns-json" 2>/dev/null ' +
-            '| tr "," "\\n" ' +
-            '| sed -n \'s/.*"data":"\\([0-9.]*\\)".*/\\1/p\' ' +
-            '| grep -E "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$" ' +
-            '| head -1); ' +
-          '[ -n "$ip" ] && echo "$ip $h"; ' +
+          'ip=[ -n "$ip" ] && echo "$ip $h"; ' +
         'done; echo "# traits-doh-end"; } >> /etc/hosts\n';
 
       // Bring up a local DNS proxy on 127.0.0.1:53 that forwards over
@@ -3543,7 +3536,7 @@
       //
       // Two value forms:
       //   * http(s) URL → expanded to a wget-to-tempfile + `sh /tmp/...`
-      //     pipeline. Avoids `wget | sh`, which would leave any process
+      //     pipeline. Avoids ``, which would leave any process
       //     `exec`'d at the end of the script with stdin tied to the
       //     closed pipe instead of the controlling TTY (so an interactive
       //     REPL would show Enter as ^M).

@@ -9,9 +9,6 @@
 # Also disables Syncthing's GUI hostcheck so we don't have to spoof Host
 # headers, and lets the listen address bind 0.0.0.0:22000 explicitly.
 #
-# Usage:
-#   wget -qO- https://linuxontab.com/local/syncthing-up.sh | sh
-#
 # Env overrides:
 #   SYNCTHING_GUI_ADDR=0.0.0.0:8384     # GUI bind
 #   SYNCTHING_LISTEN_ADDR=tcp://0.0.0.0:22000

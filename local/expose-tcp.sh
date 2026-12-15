@@ -3,10 +3,6 @@
 # (irssi, ssh, nc, ...) can connect directly to your guest service with
 # no Mac/host helper needed.
 #
-# Usage:
-#   wget -qO- https://linuxontab.com/local/expose-tcp.sh | sh -s 6667
-#   wget -qO- https://linuxontab.com/local/expose-tcp.sh | sh -s 6667 1h
-#
 # The first arg is the guest-side internal port (must already be in your
 # tunnel code's registered ports — i.e. listed in tunnel-up.sh).
 # The optional second arg is the TTL ("1h", "30m", "12h", or seconds).

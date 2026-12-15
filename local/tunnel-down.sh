@@ -2,9 +2,6 @@
 # tunnel-down.sh — Tear down all tunnel-up.sh bridges + watchdogs +
 # unregister the cached pairing code.
 #
-# Usage (in-guest):
-#   wget -qO- https://linuxontab.com/local/tunnel-down.sh | sh
-#
 # Equivalent to: tunnel-up.sh --reset (kept as a separate URL for
 # discoverability and shell-pipe ergonomics).
 

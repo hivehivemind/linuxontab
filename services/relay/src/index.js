@@ -1320,7 +1320,7 @@ async function _corsProxy(request) {
 
 async function _dnsQuery(request) {
   const url = new URL(request.url);
-  const UPSTREAM = 'https://1.1.1.1/dns-query';
+  const UPSTREAM = '';
   let body;
   let method = request.method;
   if (method === 'GET') {
